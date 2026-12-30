@@ -1,5 +1,5 @@
 import { aiConversationOption as moduleOption } from "../options/AiConversationOption";
-import { SysFieldPermissionFormItem } from "@/sysbase/modules/permission/field/components/SysFieldPermissionFormItem";
+import { FieldPermissionFormItem } from "@/sysbase/modules/permission/field/components/FieldPermissionFormItem";
 import { Col, Form, Input, Row, type FormInstance } from "antd";
 
 interface AiConversationFormProps {
@@ -24,25 +24,25 @@ export function AiConversationForm(props: AiConversationFormProps) {
       >
         <Row gutter={16}>
           <Col span={24}>
-            <SysFieldPermissionFormItem
+            <FieldPermissionFormItem
               module={moduleOption.module}
               name="title"
               label="标题"
               rules={[{ required: true, message: "请输入标题" }]}
             >
               <Input placeholder="请输入标题" showCount maxLength={50} />
-            </SysFieldPermissionFormItem>
+            </FieldPermissionFormItem>
           </Col>
 
           <Col span={24}>
-            <SysFieldPermissionFormItem
+            <FieldPermissionFormItem
               module={moduleOption.module}
               name="appId"
               label="应用"
               rules={[{ required: false, message: "请选择应用" }]}
             >
               <Input placeholder="请输入应用id" showCount maxLength={50} />
-            </SysFieldPermissionFormItem>
+            </FieldPermissionFormItem>
           </Col>
         </Row>
       </Form>

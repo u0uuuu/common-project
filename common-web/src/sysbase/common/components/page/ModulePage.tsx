@@ -50,8 +50,8 @@ import type {
   SorterResult,
   TableRowSelection,
 } from "antd/es/table/interface";
-import { ViewCreatePermission } from "@/sysbase/modules/permission/module/components/view/ViewCreatePermission";
-import { ViewDeletePermission } from "@/sysbase/modules/permission/module/components/view/ViewDeletePermission";
+import { ViewCreatePermission } from "@/sysbase/modules/permission/function/components/view/ViewCreatePermission";
+import { ViewDeletePermission } from "@/sysbase/modules/permission/function/components/view/ViewDeletePermission";
 import { PopconfirmModal } from "../PopconfirmModal";
 import {
   keepPreviousData,
@@ -67,7 +67,7 @@ import type { BaseVO } from "../../types/BaseVO";
 import { useFullscreen } from "ahooks";
 import { DrawerModal, type DrawerModalType } from "../DrawerModal";
 import type { ModuleOption } from "../../types/ModuleOption";
-import { isHiddenSysField } from "@/sysbase/modules/permission/field/stores/useSysFieldPermissionStore";
+import { isHiddenSysField } from "@/sysbase/modules/permission/field/stores/useFieldPermissionStore";
 import { MessageUtil } from "../../utils/MessageUtil";
 import { ApiResultCode } from "../../enums/ApiResultCode";
 // import { hasSortPermission } from "@/sysbase/modules/permission/sort/stores/useSysSortPermissionStore";

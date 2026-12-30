@@ -3,7 +3,7 @@ package com.g00d.api.sysbase.common.config.sql.plugin.tenant;
 import com.baomidou.mybatisplus.extension.plugins.handler.TenantLineHandler;
 import com.baomidou.mybatisplus.extension.plugins.inner.TenantLineInnerInterceptor;
 import com.g00d.api.sysbase.modules.auth.context.RequestContext;
-import com.g00d.api.sysbase.modules.system.user.enums.SysUserType;
+import com.g00d.api.sysbase.modules.system.user.enums.UserType;
 
 import net.sf.jsqlparser.expression.Expression;
 import net.sf.jsqlparser.expression.LongValue;
@@ -64,11 +64,11 @@ public class TenantPluginInterceptor extends TenantLineInnerInterceptor {
     // 与运行时的表名使用相同的规范化规则：
     // 去掉反引号、双引号，并统一转为小写。
     this.globalReadTables = Set.of(
-        "sysbase_sys_dict_title",
-        "sysbase_sys_dict_content",
+        "sysbase_system_dict_title",
+        "sysbase_system_dict_content",
         // 分类标题和内容同时共享，保证标题列表与分类树的可见范围一致。
-        "sysbase_sys_category_title",
-        "sysbase_sys_category_content").stream()
+        "sysbase_category_title",
+        "sysbase_category_content").stream()
         .map(TenantPluginInterceptor::normalizeTableName)
         .collect(Collectors.toUnmodifiableSet());
   }
@@ -149,7 +149,7 @@ public class TenantPluginInterceptor extends TenantLineInnerInterceptor {
     }
 
     // 平台管理员
-    if (SysUserType.PLATFORM_ADMIN.getType().equals(RequestContext.get().getUserType())) {
+    if (UserType.PLATFORM_ADMIN.getType().equals(RequestContext.get().getUserType())) {
       return null;
     }
 

@@ -3,10 +3,10 @@ import { ExeFileIcon } from "./icon/ExeFileIcon";
 import { MacosFileIcon } from "./icon/MacosFileIcon";
 import { SvgFileIcon } from "./icon/SvgFileIcon";
 import { ZipFileIcon } from "./icon/ZipFileIcon";
-import type { SysFileVO } from "../types/SysFileVO";
+import type { FileVO } from "../types/FileVO";
 
 export interface FileIconProps {
-  vo: SysFileVO;
+  vo: FileVO;
   size?: number;
 }
 

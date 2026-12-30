@@ -5,7 +5,7 @@ import {
   SafetyOutlined,
   CloudOutlined,
 } from "@ant-design/icons";
-import type { SysLoginPageProps } from "../pages/SysLoginPage";
+import type { LoginPageProps } from "../pages/LoginPage";
 
 interface LoginForm {
   username: string;
@@ -19,7 +19,7 @@ export default function Login3({
   title = "",
   name = "",
   onLogin,
-}: SysLoginPageProps) {
+}: LoginPageProps) {
   const onFinish = async (values: LoginForm) => {
     onLogin?.({
       username: values.username,

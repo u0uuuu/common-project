@@ -6,7 +6,7 @@ import { FilterFormItem } from "./FilterFormItem";
 import { FilterFormButtons } from "./FilterFormButtons";
 import { Container } from "../Container";
 import { transformDates } from "../../utils/DateTool";
-import { isHiddenSysField } from "@/sysbase/modules/permission/field/stores/useSysFieldPermissionStore";
+import { isHiddenSysField } from "@/sysbase/modules/permission/field/stores/useFieldPermissionStore";
 
 export interface FilterFormItem {
   type: string;

@@ -1,0 +1,121 @@
+package com.g00d.api.sysbase.modules.log.operate.model.vo;
+
+import java.time.LocalDateTime;
+
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
+import com.g00d.api.sysbase.common.model.vo.BaseVO;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+
+/**
+ * 视图类-操作日志
+ */
+
+@Data
+@EqualsAndHashCode(callSuper = false)
+public class OperateLogVO extends BaseVO {
+
+    // ======================================================
+    // 业务字段
+
+    /**
+     * 操作人id
+     */
+    @JsonSerialize(using = ToStringSerializer.class)
+    private Long userId;
+
+    /**
+     * 操作人用户名
+     */
+    private String username;
+
+    /**
+     * 操作人昵称或姓名
+     */
+    private String nickname;
+
+    /**
+     * 模块
+     */
+    private String module;
+
+    /**
+     * 操作名称
+     */
+    private String name;
+
+    /**
+     * 操作类型
+     */
+    private String type;
+
+    /**
+     * 请求方法
+     */
+    private String requestMethod;
+
+    /**
+     * 请求地址
+     */
+    private String requestUrl;
+
+    /**
+     * 请求参数
+     */
+    private String requestParams;
+
+    /**
+     * 请求结果
+     */
+    private String requestResult;
+
+    /**
+     * 是否成功
+     */
+    private Integer success;
+
+    /**
+     * 错误信息
+     */
+    private String errorMsg;
+
+    /**
+     * 请求UserAgent
+     */
+    private String userAgent;
+
+    /**
+     * 浏览器
+     */
+    private String brower;
+
+    /**
+     * 操作系统
+     */
+    private String os;
+
+    /**
+     * 操作IP
+     */
+    private String ip;
+
+    /**
+     * 操作地点
+     */
+    private String location;
+
+    /**
+     * 消耗时间
+     */
+    private Long costTime;
+
+    /**
+     * 操作时间
+     */
+    private LocalDateTime time;
+    // ======================================================
+    // 关联字段
+
+    // ======================================================
+}

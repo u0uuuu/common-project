@@ -1,4 +1,4 @@
-import { useSysNavStore } from "@/sysbase/modules/permission/module/stores/SysNavStore";
+import { useSysNavStore } from "@/sysbase/modules/permission/function/stores/SysNavStore";
 import { Breadcrumb as AntdBreadcrumb } from "antd";
 
 export function Breadcrumb() {

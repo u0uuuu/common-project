@@ -1,13 +1,13 @@
 -- 仅向登录页对应的启用租户添加演示数据，名称或编码冲突时不覆盖原记录。
 SET @tag_tenant = (SELECT id FROM sysbase_saas_tenant WHERE code='xntu' AND status=1);
 SET @tag_base = (CAST(UNIX_TIMESTAMP(NOW(3))*1000 AS UNSIGNED) - 1288834974657) << 22;
-INSERT INTO sysbase_sys_tag_title
+INSERT INTO sysbase_tag_title
 (id,tenant_id,name,code,icon,sort,status,remark,create_time,update_time) VALUES
 (@tag_base+101,@tag_tenant,'设备类型','demo_device','mdi:devices',1,1,'标签功能测试',NOW(),NOW()),
 (@tag_base+102,@tag_tenant,'工单优先级','demo_priority','mdi:flag-outline',2,1,'标签功能测试',NOW(),NOW()),
 (@tag_base+103,@tag_tenant,'客户画像','demo_customer','mdi:account-group-outline',3,1,'标签功能测试',NOW(),NOW());
 
-INSERT INTO sysbase_sys_tag_content
+INSERT INTO sysbase_tag_content
 (id,tenant_id,title_code,parent_id,name,code,color,sort,status,remark,create_time,update_time) VALUES
 (@tag_base+1,@tag_tenant,'demo_device',0,'巡检设备','inspection','#2563EB',1,1,'标签功能测试',NOW(),NOW()),
 (@tag_base+2,@tag_tenant,'demo_device',@tag_base+1,'巡检机器人','robot','#0891B2',2,1,'标签功能测试',NOW(),NOW()),

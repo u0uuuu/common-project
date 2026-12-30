@@ -11,7 +11,7 @@ import com.g00d.api.sysbase.common.model.vo.PageResult;
 import com.g00d.api.sysbase.common.service.IBaseService;
 import com.g00d.api.sysbase.common.utils.StringUtils;
 import com.g00d.api.sysbase.modules.log.operate.annotation.OperationLog;
-import com.g00d.api.sysbase.modules.permission.module.utils.PermissionUtils;
+import com.g00d.api.sysbase.modules.permission.function.utils.PermissionUtils;
 
 import lombok.Data;
 

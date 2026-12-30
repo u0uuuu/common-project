@@ -13,25 +13,25 @@ public final class RequestContext {
   /**
    * 获取上下文
    */
-  public static SysAuthContext get() {
+  public static AuthContext get() {
     String KEY = "RequestContext";
     RequestAttributes attributes = RequestContextHolder.currentRequestAttributes();
-    SysAuthContext sysAuthContext = (SysAuthContext) attributes.getAttribute(KEY, RequestAttributes.SCOPE_REQUEST);
-    if (sysAuthContext == null) {
-      sysAuthContext = new SysAuthContext();
-      attributes.setAttribute(KEY, sysAuthContext, RequestAttributes.SCOPE_REQUEST);
+    AuthContext authContext = (AuthContext) attributes.getAttribute(KEY, RequestAttributes.SCOPE_REQUEST);
+    if (authContext == null) {
+      authContext = new AuthContext();
+      attributes.setAttribute(KEY, authContext, RequestAttributes.SCOPE_REQUEST);
     }
-    return sysAuthContext;
+    return authContext;
   }
 
   /**
    * 设置上下文
    */
   @SuppressWarnings("null")
-  public static void set(SysAuthContext sysAuthContext) {
+  public static void set(AuthContext authContext) {
     String KEY = "RequestContext";
     RequestAttributes attributes = RequestContextHolder.currentRequestAttributes();
-    attributes.setAttribute(KEY, sysAuthContext, RequestAttributes.SCOPE_REQUEST);
+    attributes.setAttribute(KEY, authContext, RequestAttributes.SCOPE_REQUEST);
   }
 
 }

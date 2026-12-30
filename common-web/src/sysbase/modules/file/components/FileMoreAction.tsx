@@ -7,7 +7,7 @@ export function FileMoreAction({ items }: { items: MenuProps["items"] }) {
   const [open, setOpen] = useState(false);
 
   return (
-    <span className={open ? "sys-file-more-open" : undefined}>
+    <span className={open ? "file-more-open" : undefined}>
       <Dropdown
         menu={{ items, onClick: () => setOpen(false) }}
         trigger={["hover", "click"]}

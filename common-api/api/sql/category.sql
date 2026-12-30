@@ -1,4 +1,4 @@
-CREATE TABLE sysbase_sys_category_title (
+CREATE TABLE sysbase_category_title (
     id BIGINT NOT NULL,
     tenant_id BIGINT NOT NULL,
     name VARCHAR(64) NOT NULL,
@@ -18,7 +18,7 @@ CREATE TABLE sysbase_sys_category_title (
     KEY idx_sort (tenant_id, sort, id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='分类标题';
 
-CREATE TABLE sysbase_sys_category_content (
+CREATE TABLE sysbase_category_content (
     id BIGINT NOT NULL,
     tenant_id BIGINT NOT NULL,
     title_code VARCHAR(64) NOT NULL,
@@ -40,5 +40,5 @@ CREATE TABLE sysbase_sys_category_content (
     UNIQUE KEY uk_code (tenant_id, title_code, code),
     KEY idx_sort (tenant_id, title_code, sort, id),
     CONSTRAINT fk_category_title FOREIGN KEY (tenant_id, title_code)
-        REFERENCES sysbase_sys_category_title (tenant_id, code) ON UPDATE CASCADE ON DELETE RESTRICT
+        REFERENCES sysbase_category_title (tenant_id, code) ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='分类内容';

@@ -8,12 +8,12 @@ import org.springframework.transaction.annotation.Transactional;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.g00d.api.sysbase.common.exception.BusinessException;
 import com.g00d.api.sysbase.common.utils.RequestUtils;
-import com.g00d.api.sysbase.modules.auth.context.SysAuthContext;
-import com.g00d.api.sysbase.modules.auth.enums.SysAuthApiResultCode;
-import com.g00d.api.sysbase.modules.log.login.mapper.SysLoginLogMapper;
-import com.g00d.api.sysbase.modules.log.login.model.entity.SysLoginLogEntity;
-import com.g00d.api.sysbase.modules.system.user.mapper.SysUserMapper;
-import com.g00d.api.sysbase.modules.system.user.model.entity.SysUserEntity;
+import com.g00d.api.sysbase.modules.auth.context.AuthContext;
+import com.g00d.api.sysbase.modules.auth.enums.AuthApiResultCode;
+import com.g00d.api.sysbase.modules.log.login.mapper.LoginLogMapper;
+import com.g00d.api.sysbase.modules.log.login.model.entity.LoginLogEntity;
+import com.g00d.api.sysbase.modules.system.user.mapper.UserMapper;
+import com.g00d.api.sysbase.modules.system.user.model.entity.UserEntity;
 
 import lombok.RequiredArgsConstructor;
 
@@ -21,33 +21,33 @@ import lombok.RequiredArgsConstructor;
 @Component
 @RequiredArgsConstructor
 public class LoginAudit {
-    private final SysUserMapper users;
-    private final SysLoginLogMapper logs;
+    private final UserMapper users;
+    private final LoginLogMapper logs;
 
     /** 登录统计与成功日志在同一事务提交，不修改账号密码。 */
 
     @SuppressWarnings("null")
     @Transactional(rollbackFor = Exception.class)
-    public void success(SysAuthContext context, SysUserEntity user) {
+    public void success(AuthContext context, UserEntity user) {
         // 按账号状态和密码原值更新。HEX 逐字节比对，避免大小写不敏感及一元 BINARY 的解析问题。
-        var update = Wrappers.<SysUserEntity>lambdaUpdate()
-                .eq(SysUserEntity::getId, user.getId()).eq(SysUserEntity::getTenantId, context.getTenantId())
-                .eq(SysUserEntity::getStatus, 1).eq(SysUserEntity::getType, user.getType())
+        var update = Wrappers.<UserEntity>lambdaUpdate()
+                .eq(UserEntity::getId, user.getId()).eq(UserEntity::getTenantId, context.getTenantId())
+                .eq(UserEntity::getStatus, 1).eq(UserEntity::getType, user.getType())
                 .apply("HEX(password) = HEX({0})", user.getPassword())
                 .setSql("login_count = COALESCE(login_count, 0) + 1")
-                .set(SysUserEntity::getLastLoginIp, context.getLoginIp())
-                .set(SysUserEntity::getLastLoginTime, context.getLoginTime());
+                .set(UserEntity::getLastLoginIp, context.getLoginIp())
+                .set(UserEntity::getLastLoginTime, context.getLoginTime());
         // 登录期间账号发生变化时拒绝签发本次会话。
         if (users.update(null, update) != 1) {
-            throw new BusinessException(SysAuthApiResultCode.WrongPassword);
+            throw new BusinessException(AuthApiResultCode.WrongPassword);
         }
         write(context, null);
     }
 
     /** 仅记录身份、时间及结果，排除密码、验证码和令牌。 */
-    public void write(SysAuthContext context, String error) {
+    public void write(AuthContext context, String error) {
         // 失败时只使用本次请求已确认的身份字段。
-        SysLoginLogEntity log = new SysLoginLogEntity();
+        LoginLogEntity log = new LoginLogEntity();
         log.setTenantId(context.getTenantId());
         log.setUserId(context.getUserId());
         log.setUsername(context.getUsername());

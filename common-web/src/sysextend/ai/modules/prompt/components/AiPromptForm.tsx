@@ -1,8 +1,8 @@
 import { aiPromptOption as moduleOption } from "../options/AiPromptOption";
-import { SysFieldPermissionFormItem } from "@/sysbase/modules/permission/field/components/SysFieldPermissionFormItem";
-import { SysDictTitleSelect } from "@/sysbase/modules/system/dict/title/components/SysDictTitleSelect";
-import { SysDictTitleTreeSelect } from "@/sysbase/modules/system/dict/title/components/SysDictTitleTreeSelect";
-import { SysDictTitleEnum } from "@/sysbase/modules/system/dict/title/types/SysDictTitleEnum";
+import { FieldPermissionFormItem } from "@/sysbase/modules/permission/field/components/FieldPermissionFormItem";
+import { DictTitleSelect } from "@/sysbase/modules/system/dict/title/components/DictTitleSelect";
+import { DictTitleTreeSelect } from "@/sysbase/modules/system/dict/title/components/DictTitleTreeSelect";
+import { DictTitleEnum } from "@/sysbase/modules/system/dict/title/types/DictTitleEnum";
 import { Col, Form, Input, Row, type FormInstance } from "antd";
 
 interface AiPromptFormProps {
@@ -27,74 +27,74 @@ export function AiPromptForm(props: AiPromptFormProps) {
       >
         <Row gutter={16}>
           <Col span={24}>
-            <SysFieldPermissionFormItem
+            <FieldPermissionFormItem
               module={moduleOption.module}
               name="name"
               label="名称"
               rules={[{ required: true, message: "请输入名称" }]}
             >
               <Input placeholder="请输入名称" showCount maxLength={20} />
-            </SysFieldPermissionFormItem>
+            </FieldPermissionFormItem>
           </Col>
 
           <Col span={24}>
-            <SysFieldPermissionFormItem
+            <FieldPermissionFormItem
               module={moduleOption.module}
               name="code"
               label="编码"
               rules={[{ required: true, message: "请输入编码" }]}
             >
               <Input placeholder="请输入编码" showCount maxLength={20} />
-            </SysFieldPermissionFormItem>
+            </FieldPermissionFormItem>
           </Col>
 
           <Col span={24}>
-            <SysFieldPermissionFormItem
+            <FieldPermissionFormItem
               module={moduleOption.module}
               name="categoryId"
               label="分类"
               rules={[{ required: true, message: "请选择分类" }]}
             >
-              <SysDictTitleTreeSelect
-                dictCode={SysDictTitleEnum.AiPromptCategory}
+              <DictTitleTreeSelect
+                dictCode={DictTitleEnum.AiPromptCategory}
                 valueKey="id"
                 placeholder="请选择分类"
                 allowClear
                 showRootNode={false}
               />
-            </SysFieldPermissionFormItem>
+            </FieldPermissionFormItem>
           </Col>
 
           <Col span={24}>
-            <SysFieldPermissionFormItem
+            <FieldPermissionFormItem
               module={moduleOption.module}
               name="tagIds"
               label="关联标签"
               rules={[{ required: false, message: "请选择关联标签" }]}
             >
-              <SysDictTitleSelect
-                dictCode={SysDictTitleEnum.AiPromptTag}
+              <DictTitleSelect
+                dictCode={DictTitleEnum.AiPromptTag}
                 valueKey="id"
                 placeholder="请选择标签"
                 allowClear
                 mode="multiple"
               />
-            </SysFieldPermissionFormItem>
+            </FieldPermissionFormItem>
           </Col>
 
           <Col span={24}>
-            <SysFieldPermissionFormItem
+            <FieldPermissionFormItem
               module={moduleOption.module}
               name="type"
               label="类型"
               rules={[{ required: true, message: "请输入类型" }]}
             >
               <Input placeholder="请输入类型" showCount maxLength={20} />
-            </SysFieldPermissionFormItem>
+            </FieldPermissionFormItem>
           </Col>
 
           <Col span={24}>
-            <SysFieldPermissionFormItem
+            <FieldPermissionFormItem
               module={moduleOption.module}
               name="content"
               label="内容"
@@ -106,11 +106,11 @@ export function AiPromptForm(props: AiPromptFormProps) {
                 showCount
                 maxLength={500}
               />
-            </SysFieldPermissionFormItem>
+            </FieldPermissionFormItem>
           </Col>
 
           <Col span={24}>
-            <SysFieldPermissionFormItem
+            <FieldPermissionFormItem
               module={moduleOption.module}
               name="description"
               label="描述"
@@ -122,26 +122,26 @@ export function AiPromptForm(props: AiPromptFormProps) {
                 showCount
                 maxLength={100}
               />
-            </SysFieldPermissionFormItem>
+            </FieldPermissionFormItem>
           </Col>
 
           <Col span={24}>
-            <SysFieldPermissionFormItem
+            <FieldPermissionFormItem
               module={moduleOption.module}
               name="status"
               label="状态"
               rules={[{ required: true, message: "请选择状态" }]}
             >
-              <SysDictTitleSelect
-                dictCode={SysDictTitleEnum.Status}
+              <DictTitleSelect
+                dictCode={DictTitleEnum.Status}
                 valueType="number"
                 placeholder="请选择状态"
               />
-            </SysFieldPermissionFormItem>
+            </FieldPermissionFormItem>
           </Col>
 
           <Col span={24}>
-            <SysFieldPermissionFormItem
+            <FieldPermissionFormItem
               module={moduleOption.module}
               name="remark"
               label="备注"
@@ -153,7 +153,7 @@ export function AiPromptForm(props: AiPromptFormProps) {
                 showCount
                 maxLength={50}
               />
-            </SysFieldPermissionFormItem>
+            </FieldPermissionFormItem>
           </Col>
         </Row>
       </Form>

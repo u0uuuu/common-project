@@ -1,7 +1,7 @@
 import { Menu, type GetProp, type MenuProps } from "antd";
 import { useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { useSysNavStore } from "@/sysbase/modules/permission/module/stores/SysNavStore";
+import { useSysNavStore } from "@/sysbase/modules/permission/function/stores/SysNavStore";
 import { useSystemThemeStore } from "@/sysbase/modules/config/stores/useSystemThemeStore";
 
 export function OneMenu() {

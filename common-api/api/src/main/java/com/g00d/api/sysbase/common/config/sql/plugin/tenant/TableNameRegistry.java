@@ -43,17 +43,17 @@ public class TableNameRegistry {
     tablesWithDeptId = tables.entrySet().stream()
         .filter(entry -> entry.getValue().deptId()).map(Map.Entry::getKey).toList();
 
-    System.out.println("====================================");
-    System.out.println("包含租户字段的表：");
-    for (String tableName : tablesWithTenantId) {
-      System.out.println(tableName);
-    }
+    // System.out.println("====================================");
+    // System.out.println("包含租户字段的表：");
+    // for (String tableName : tablesWithTenantId) {
+    // System.out.println(tableName);
+    // }
 
-    System.out.println("====================================");
-    System.out.println("包含部门字段的表：");
-    for (String tableName : tablesWithDeptId) {
-      System.out.println(tableName);
-    }
+    // System.out.println("====================================");
+    // System.out.println("包含部门字段的表：");
+    // for (String tableName : tablesWithDeptId) {
+    // System.out.println(tableName);
+    // }
   }
 
   /**

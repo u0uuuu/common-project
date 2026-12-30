@@ -4,7 +4,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import com.g00d.api.sysbase.common.model.vo.ApiResult;
-import com.g00d.api.sysbase.modules.auth.enums.SysAuthApiResultCode;
+import com.g00d.api.sysbase.modules.auth.enums.AuthApiResultCode;
 
 import cn.dev33.satoken.exception.NotLoginException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -21,7 +21,7 @@ public class AuthExceptionHandler {
    */
   @ExceptionHandler(value = NotLoginException.class)
   public ApiResult<Void> handleNotLoginException(HttpServletRequest req, NotLoginException e) {
-    return ApiResult.builder(SysAuthApiResultCode.NotLogin);
+    return ApiResult.builder(AuthApiResultCode.NotLogin);
   }
 
 }

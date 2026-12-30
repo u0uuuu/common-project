@@ -1,4 +1,4 @@
-CREATE TABLE sysbase_sys_tag_title (
+CREATE TABLE sysbase_tag_title (
     id BIGINT NOT NULL,
     tenant_id BIGINT NOT NULL,
     name VARCHAR(64) NOT NULL,
@@ -18,7 +18,7 @@ CREATE TABLE sysbase_sys_tag_title (
     KEY idx_sort (tenant_id, sort, id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='标签标题';
 
-CREATE TABLE sysbase_sys_tag_content (
+CREATE TABLE sysbase_tag_content (
     id BIGINT NOT NULL,
     tenant_id BIGINT NOT NULL,
     title_code VARCHAR(64) NOT NULL,
@@ -41,5 +41,5 @@ CREATE TABLE sysbase_sys_tag_content (
     UNIQUE KEY uk_code (tenant_id, title_code, code),
     KEY idx_sort (tenant_id, title_code, sort, id),
     CONSTRAINT fk_tag_title FOREIGN KEY (tenant_id, title_code)
-        REFERENCES sysbase_sys_tag_title (tenant_id, code) ON UPDATE CASCADE ON DELETE RESTRICT
+        REFERENCES sysbase_tag_title (tenant_id, code) ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='标签内容';

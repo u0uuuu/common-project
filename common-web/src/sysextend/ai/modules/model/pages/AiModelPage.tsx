@@ -4,7 +4,7 @@ import { ModulePage } from "@/sysbase/common/components/page/ModulePage";
 import { useModulePage } from "@/sysbase/common/hooks/useModulePage";
 import { OperateButton } from "@/sysbase/common/components/page/OperateButton";
 import { AiModelForm } from "../components/AiModelForm";
-import { hasOperateViewPermission } from "@/sysbase/modules/permission/module/stores/useViewPermissionStore";
+import { hasOperateViewPermission } from "@/sysbase/modules/permission/function/stores/useViewPermissionStore";
 
 export function AiModelPage() {
   //模板数据
