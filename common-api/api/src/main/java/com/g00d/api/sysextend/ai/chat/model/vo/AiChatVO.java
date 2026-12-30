@@ -1,0 +1,126 @@
+package com.g00d.api.sysextend.ai.chat.model.vo;
+
+import java.time.LocalDateTime;
+
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
+import com.g00d.api.sysbase.common.model.vo.BaseVO;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
+
+/**
+ * 视图类-AI对话
+ */
+
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@EqualsAndHashCode(callSuper = false)
+public class AiChatVO extends BaseVO {
+
+    // ======================================================
+    // 业务字段
+
+    /**
+     * 角色
+     */
+    private String role = "";
+
+    /**
+     * 内容
+     */
+    private String content = "";
+
+    /**
+     * 模型推理内容
+     */
+    private String reasoning = "";
+
+    /**
+     * 类型: reasoning、content
+     */
+    private String type = "content";
+
+    /**
+     * 提示词消耗的token
+     */
+    private Integer promptTokens = 0;
+
+    /**
+     * 补全词消耗的token
+     */
+    private Integer completionTokens = 0;
+
+    /**
+     * 总消耗的token
+     */
+    private Integer totalTokens = 0;
+
+    /**
+     * 模型名称
+     */
+    private String model;
+
+    /**
+     * 推理努力程度
+     */
+    private String reasoningEffort;
+
+    /**
+     * 请求开始时间
+     */
+    private LocalDateTime requestTime;
+
+    /**
+     * 第一个token的输出时间
+     */
+    private LocalDateTime firstTokenTime;
+
+    /**
+     * 请求结束时间
+     */
+    private LocalDateTime finishTime;
+
+    /**
+     * 第一个token消耗时长
+     */
+    private Long firstTokenCostTime;
+
+    /**
+     * 输出消耗时长
+     */
+    private Long outputCostTime;
+
+    /**
+     * 总消耗时长
+     */
+    private Long totalCostTime;
+
+    /**
+     * 平均Token输出速度
+     */
+    private Double avgTokenOutputSpeed;
+
+    // ======================================================
+    // 关联字段
+
+    /**
+     * 用户消息id
+     */
+    @JsonSerialize(using = ToStringSerializer.class)
+    private Long userMessageId;
+
+    /**
+     * 会话id
+     */
+    @JsonSerialize(using = ToStringSerializer.class)
+    private Long conversationId;
+
+    // ======================================================
+    // 附加字段
+
+    // ======================================================
+
+}

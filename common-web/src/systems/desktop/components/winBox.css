@@ -1,0 +1,100 @@
+ /* .winbox {
+  background-color: #0050ff;
+  border-radius: 10px;
+}
+
+.winbox.min {
+  border-radius: 0;
+}
+
+.wb-body {
+  margin: 7px;
+  color: #fff;
+  background: #131820;
+}
+
+.wb-title {
+  font-size: 17px;
+  text-transform: uppercase;
+}  */
+
+@keyframes popup {
+	0% {
+		transform: scale(.8)
+	}
+
+	to {
+		transform: scale(1)
+	}
+}
+
+.winbox {
+	background: #0050ff;
+	/* border-radius: 12px 12px 0 0; */
+  border-radius: 10px;
+	animation: popup .5s cubic-bezier(.3,1,.3,1) forwards
+}
+
+.winbox:not(.min,.focus) {
+	background: #666
+}
+
+@media (hover:hover) {
+	.winbox.min:not(:hover) {
+		background: #666
+	}
+
+	.winbox .wb-control * {
+		opacity: .65
+	}
+
+	.winbox .wb-control :hover {
+		opacity: 1
+	}
+}
+
+@media (hover:none) {
+	.winbox.min {
+		background: #666
+	}
+}
+
+.winbox.max {
+	border-radius: 0
+}
+
+.winbox .wb-title {
+	font-size: 13px;
+	text-transform: uppercase;
+	font-weight: 600
+}
+
+.winbox .wb-body {
+	/* margin: 6px 7px 6px 6px; */
+  margin: 0px 0px 0px 0px;
+	color: #fff;
+	background: #131820
+}
+
+.winbox .wb-body::-webkit-scrollbar {
+	width: 12px;
+	height: 12px
+}
+
+.winbox .wb-body::-webkit-scrollbar-track {
+	background: 0 0
+}
+
+.winbox .wb-body::-webkit-scrollbar-thumb {
+	border-radius: 10px;
+	background: #263040
+}
+
+.winbox .wb-body::-webkit-scrollbar-thumb:window-inactive {
+	background: #181f2a
+  /* background: white; */
+}
+
+.winbox .wb-body::-webkit-scrollbar-corner {
+	background: 0 0
+}

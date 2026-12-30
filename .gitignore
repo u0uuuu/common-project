@@ -1,0 +1,14 @@
+.vscode/
+.idea/
+target/
+node_modules/
+dist/
+*.log
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+/common-api/api/src/main/resources/application.yml

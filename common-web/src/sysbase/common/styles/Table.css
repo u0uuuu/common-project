@@ -1,0 +1,58 @@
+.ant-table-wrapper {
+  height: 100%;
+}
+
+.ant-table-wrapper .ant-spin {
+  height: 100%;
+}
+
+.ant-spin-container {
+  height: 100%;
+}
+
+.ant-table {
+  height: 100%;
+}
+
+.ant-table-container {
+  height: calc(100% - 0px);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.ant-table-header {
+  flex: 0 0 auto;
+}
+
+.ant-table-body {
+  flex: 1 1 auto;
+  overflow: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #eaeaea transparent;
+}
+
+.ant-table-content {
+  scrollbar-width: thin;
+  scrollbar-color: #eaeaea transparent;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+/* 偶数行背景，保留选中行的原有颜色 */
+.striped-table
+  .ant-table-tbody
+  > tr.table-row-striped:not(.ant-table-row-selected)
+  > td {
+  background: #fafafa;
+}
+
+/* 鼠标悬停时的背景 */
+.striped-table
+  .ant-table-tbody
+  > tr.table-row-striped:not(.ant-table-row-selected)
+  > td.ant-table-cell-row-hover {
+  background: #f0f0f0;
+}
