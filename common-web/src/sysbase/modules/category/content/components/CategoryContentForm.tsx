@@ -1,0 +1,234 @@
+import { categoryContentOption as moduleOption } from "../options/CategoryContentOption";
+import {
+  Col,
+  Form,
+  Input,
+  InputNumber,
+  Row,
+  Select,
+  TreeSelect,
+  type FormInstance,
+} from "antd";
+import { FieldPermissionFormItem } from "@/sysbase/modules/permission/field/components/FieldPermissionFormItem";
+
+import { useQuery } from "@tanstack/react-query";
+import { CategoryContentApi } from "../api/CategoryContentApi";
+import type { VO } from "../options/CategoryContentOption";
+
+interface ParentOption {
+  title: string;
+  value: string;
+  children?: ParentOption[];
+}
+
+/** 过滤当前节点及整个子树，避免选择自己或后代作为上级。 */
+function parentOptions(nodes: VO[], currentId?: string): ParentOption[] {
+  // 跳过当前节点后只递归处理仍可选的分支。
+  return nodes
+    .filter((node) => node.id !== currentId)
+    .map((node) => ({
+      title: node.name || node.code || node.id,
+      value: node.id,
+      children: node.children?.length
+        ? parentOptions(node.children, currentId)
+        : undefined,
+    }));
+}
+
+interface CategoryContentFormProps {
+  /** 从标题页进入时锁定归属，直接打开时允许选择标题。 */
+  fixedTitleCode?: string;
+  titleOptions: { label: string; value: string }[];
+  formInstance: FormInstance;
+  handleSubmit: (values: object) => void;
+}
+
+export function CategoryContentForm(props: CategoryContentFormProps) {
+  const { formInstance, handleSubmit } = props;
+
+  // 按当前标题加载整棵树，编辑时读取表单里未注册的主键。
+  const selectedTitle = Form.useWatch("titleCode", formInstance);
+  const titleCode = props.fixedTitleCode ?? selectedTitle;
+  const currentId = Form.useWatch("id", { form: formInstance, preserve: true });
+  const {
+    data: nodes = [],
+    isFetching,
+    refetch,
+  } = useQuery({
+    queryKey: ["CategoryContent", "parents", titleCode],
+    queryFn: () => CategoryContentApi.tree(titleCode),
+    enabled: !!titleCode,
+    gcTime: 0,
+  });
+
+  return (
+    <>
+      <Form
+        form={formInstance}
+        layout="vertical"
+        initialValues={{
+          titleCode: props.fixedTitleCode,
+          sort: 0,
+          status: 1,
+          parentId: "0",
+        }}
+        name="categoryContentEdit"
+        colon={true}
+        onFinish={(values) => {
+          handleSubmit({ ...values });
+        }}
+        labelAlign={"left"}
+      >
+        <Row gutter={16}>
+          {/* 标题与筛选框共用可见选项，编辑时按原编码回显。 */}
+          <Col span={24}>
+            <FieldPermissionFormItem
+              module={moduleOption.module}
+              name="titleCode"
+              label="所属分类标题"
+              rules={[{ required: true, message: "请选择分类标题" }]}
+            >
+              <Select
+                disabled={!!props.fixedTitleCode}
+                options={props.titleOptions}
+                onChange={() => formInstance.setFieldValue("parentId", "0")}
+                placeholder="请选择分类标题"
+                showSearch={{ optionFilterProp: "label" }}
+              />
+            </FieldPermissionFormItem>
+          </Col>
+          {/* 切换标题后回到顶层，不能沿用其他标题的上级。 */}
+          <Col span={24}>
+            <FieldPermissionFormItem
+              module={moduleOption.module}
+              name="parentId"
+              label="上级分类"
+            >
+              <TreeSelect
+                disabled={!titleCode}
+                loading={isFetching}
+                placeholder="请选择上级分类"
+                treeDefaultExpandAll
+                onOpenChange={(open) => {
+                  if (open && titleCode) void refetch();
+                }}
+                treeData={[
+                  {
+                    title: "顶级分类",
+                    value: "0",
+                    children: parentOptions(nodes, currentId),
+                  },
+                ]}
+              />
+            </FieldPermissionFormItem>
+          </Col>
+          <Col span={24}>
+            <FieldPermissionFormItem
+              module={moduleOption.module}
+              name="name"
+              label="分类内容名称"
+              rules={[
+                {
+                  required: true,
+                  whitespace: true,
+                  message: "请输入分类内容名称",
+                },
+              ]}
+            >
+              <Input
+                placeholder="请输入分类内容名称"
+                showCount
+                maxLength={64}
+              />
+            </FieldPermissionFormItem>
+          </Col>
+
+          <Col span={24}>
+            <FieldPermissionFormItem
+              module={moduleOption.module}
+              name="code"
+              label="分类内容编码"
+              rules={[
+                {
+                  required: true,
+                  whitespace: true,
+                  message: "请输入分类内容编码",
+                },
+              ]}
+            >
+              <Input
+                placeholder="请输入分类内容编码"
+                showCount
+                maxLength={64}
+              />
+            </FieldPermissionFormItem>
+          </Col>
+
+          <Col span={24}>
+            <FieldPermissionFormItem
+              module={moduleOption.module}
+              name="icon"
+              label="图标"
+            >
+              <Input
+                allowClear
+                placeholder="例如 mdi:folder-outline"
+                maxLength={128}
+                showCount
+              />
+            </FieldPermissionFormItem>
+          </Col>
+
+          <Col span={24}>
+            <FieldPermissionFormItem
+              module={moduleOption.module}
+              name="sort"
+              label="显示顺序"
+              rules={[{ required: true, message: "请输入显示顺序" }]}
+            >
+              <InputNumber
+                min={0}
+                max={2147483647}
+                precision={0}
+                style={{ width: "100%" }}
+                placeholder="请输入显示顺序"
+              />
+            </FieldPermissionFormItem>
+          </Col>
+
+          <Col span={24}>
+            <FieldPermissionFormItem
+              module={moduleOption.module}
+              name="status"
+              label="状态"
+              rules={[{ required: true, message: "请选择状态" }]}
+            >
+              <Select
+                options={[
+                  { label: "启用", value: 1 },
+                  { label: "停用", value: 0 },
+                ]}
+              />
+            </FieldPermissionFormItem>
+          </Col>
+
+          <Col span={24}>
+            <FieldPermissionFormItem
+              module={moduleOption.module}
+              name="remark"
+              label="备注"
+              rules={[{ required: false, message: "请输入备注" }]}
+            >
+              <Input.TextArea
+                rows={4}
+                placeholder="请输入备注"
+                showCount
+                maxLength={255}
+              />
+            </FieldPermissionFormItem>
+          </Col>
+        </Row>
+      </Form>
+    </>
+  );
+}

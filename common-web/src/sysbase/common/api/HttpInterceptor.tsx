@@ -1,4 +1,4 @@
-import { useSysAuthStore } from "@/sysbase/modules/auth/stores/SysAuthStore";
+import { useAuthStore } from "@/sysbase/modules/auth/stores/AuthStore";
 import axios from "axios";
 import { RouterUtil } from "../utils/RouterUtil";
 import { MessageUtil } from "../utils/MessageUtil";
@@ -9,7 +9,7 @@ import type { ApiResult } from "../types/ApiResult";
 axios.interceptors.request.use(
   (config) => {
     // 在请求发送之前做些什么
-    config.headers["satoken"] = useSysAuthStore.getState().accessToken;
+    config.headers["satoken"] = useAuthStore.getState().accessToken;
     return config;
   },
   (error) => {

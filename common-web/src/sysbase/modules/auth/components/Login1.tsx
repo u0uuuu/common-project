@@ -1,7 +1,7 @@
 import { LockOutlined, UserOutlined } from "@ant-design/icons";
 import { Button, Checkbox, Form, Input, Typography } from "antd";
 import "./Login1.css";
-import type { SysLoginPageProps } from "../pages/SysLoginPage";
+import type { LoginPageProps } from "../pages/LoginPage";
 
 const { Title, Text } = Typography;
 
@@ -16,7 +16,7 @@ export default function Login1({
   title = "",
   name = "",
   onLogin,
-}: SysLoginPageProps) {
+}: LoginPageProps) {
   const [form] = Form.useForm<LoginForm>();
 
   const handleSubmit = (values: LoginForm) => {

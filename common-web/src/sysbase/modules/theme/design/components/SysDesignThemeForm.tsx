@@ -1,5 +1,5 @@
 import { sysDesignThemeOption as moduleOption } from "../options/SysDesignThemeOption";
-import { SysFieldPermissionFormItem } from "@/sysbase/modules/permission/field/components/SysFieldPermissionFormItem";
+import { FieldPermissionFormItem } from "@/sysbase/modules/permission/field/components/FieldPermissionFormItem";
 import { Col, Form, Input, Row, type FormInstance } from "antd";
 
 interface SysDesignThemeFormProps {
@@ -24,40 +24,40 @@ export function SysDesignThemeForm(props: SysDesignThemeFormProps) {
       >
         <Row gutter={16}>
           <Col span={24}>
-            <SysFieldPermissionFormItem
+            <FieldPermissionFormItem
               module={moduleOption.module}
               name="name"
               label="主题名称"
               rules={[{ required: true, message: "请输入主题名称" }]}
             >
               <Input placeholder="请输入主题名称" showCount maxLength={50} />
-            </SysFieldPermissionFormItem>
+            </FieldPermissionFormItem>
           </Col>
 
           <Col span={24}>
-            <SysFieldPermissionFormItem
+            <FieldPermissionFormItem
               module={moduleOption.module}
               name="category"
               label="分类"
               rules={[{ required: true, message: "请输入分类" }]}
             >
               <Input placeholder="请输入分类" showCount maxLength={50} />
-            </SysFieldPermissionFormItem>
+            </FieldPermissionFormItem>
           </Col>
 
           <Col span={24}>
-            <SysFieldPermissionFormItem
+            <FieldPermissionFormItem
               module={moduleOption.module}
               name="content"
               label="主题内容"
               rules={[{ required: true, message: "请输入主题内容" }]}
             >
               <Input.TextArea rows={6} placeholder="请输入主题内容" showCount />
-            </SysFieldPermissionFormItem>
+            </FieldPermissionFormItem>
           </Col>
 
           <Col span={24}>
-            <SysFieldPermissionFormItem
+            <FieldPermissionFormItem
               module={moduleOption.module}
               name="remark"
               label="备注"
@@ -69,7 +69,7 @@ export function SysDesignThemeForm(props: SysDesignThemeFormProps) {
                 showCount
                 maxLength={200}
               />
-            </SysFieldPermissionFormItem>
+            </FieldPermissionFormItem>
           </Col>
         </Row>
       </Form>

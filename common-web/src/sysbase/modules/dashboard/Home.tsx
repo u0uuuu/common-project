@@ -10,14 +10,14 @@ export function Home() {
           Home
         </div>
         <div>
-          {/* <SysDeptTreeSelect style={{ width: 500 }} placeholder="请选择部门" /> */}
+          {/* <DeptTreeSelect style={{ width: 500 }} placeholder="请选择部门" /> */}
         </div>
         <div>
           <Button type="primary">刷新数据</Button>
         </div>
-        <div style={{ width: 500 }}>{/* <SysDictTitleStyleSelect /> */}</div>
+        <div style={{ width: 500 }}>{/* <DictTitleStyleSelect /> */}</div>
         {/* <div>
-          <SysModulePermissionTree
+          <FunctionPermissionTree
             showRootNode={false}
             checkable
             selectable={false}

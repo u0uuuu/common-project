@@ -1,4 +1,4 @@
-import { useSysNavStore } from "@/sysbase/modules/permission/module/stores/SysNavStore";
+import { useSysNavStore } from "@/sysbase/modules/permission/function/stores/SysNavStore";
 import { Button, Space, theme } from "antd";
 import { useLocation, useNavigate } from "react-router-dom";
 

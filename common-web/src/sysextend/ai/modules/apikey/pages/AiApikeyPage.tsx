@@ -4,7 +4,7 @@ import { ModulePage } from "@/sysbase/common/components/page/ModulePage";
 import { useModulePage } from "@/sysbase/common/hooks/useModulePage";
 import { OperateButton } from "@/sysbase/common/components/page/OperateButton";
 import { AiApikeyForm } from "../components/AiApikeyForm";
-import { hasOperateViewPermission } from "@/sysbase/modules/permission/module/stores/useViewPermissionStore";
+import { hasOperateViewPermission } from "@/sysbase/modules/permission/function/stores/useViewPermissionStore";
 
 export function AiApikeyPage() {
   //模板数据

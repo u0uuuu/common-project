@@ -29,9 +29,9 @@ import {
 } from "../../modules/config/stores/useSystemThemeStore";
 import axios from "axios";
 import { getRequestPath } from "@/sysbase/modules/config/stores/useServerConfigStore";
-import { useSysAuthStore } from "@/sysbase/modules/auth/stores/SysAuthStore";
+import { useAuthStore } from "@/sysbase/modules/auth/stores/AuthStore";
 import { FileUtil } from "@/sysbase/common/utils/FileUtil";
-import { SysLoginUtil } from "@/sysbase/modules/auth/utils/SysLoginUtil";
+import { LoginUtil } from "@/sysbase/modules/auth/utils/LoginUtil";
 import { RouterUtil } from "@/sysbase/common/utils/RouterUtil";
 
 export function TopRightBar() {
@@ -40,8 +40,8 @@ export function TopRightBar() {
   // const darkMode = useSystemThemeStore((s) => s.darkMode);
   // const setUiMotion = useSystemThemeStore((s) => s.setShowAntdMotion);
 
-  const avatar = useSysAuthStore((s) => s.avatar);
-  const nickname = useSysAuthStore((s) => s.nickname);
+  const avatar = useAuthStore((s) => s.avatar);
+  const nickname = useAuthStore((s) => s.nickname);
 
   const [isOpen, setIsOpen] = useState(false);
 
@@ -220,7 +220,7 @@ export function TopRightBar() {
                 key: "exit",
                 icon: <LogoutOutlined />,
                 onClick: () => {
-                  SysLoginUtil.Logout();
+                  LoginUtil.Logout();
                 },
               },
             ],

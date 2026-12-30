@@ -6,7 +6,7 @@ import {
 } from "@ant-design/icons";
 import { Button, Checkbox, Form, Input, Typography } from "antd";
 import { useEffect, useRef } from "react";
-import type { SysLoginPageProps } from "../pages/SysLoginPage";
+import type { LoginPageProps } from "../pages/LoginPage";
 
 const { Title, Text } = Typography;
 
@@ -15,7 +15,7 @@ export default function Login4({
   title = "",
   name = "",
   onLogin,
-}: SysLoginPageProps) {
+}: LoginPageProps) {
   const blobRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);

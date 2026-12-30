@@ -1,37 +1,37 @@
-import { SysTagTitlePage } from "../modules/tag/title/pages/SysTagTitlePage";
-import { SysTagContentPage } from "../modules/tag/content/pages/SysTagContentPage";
-import { SysCategoryTitlePage } from "../modules/category/title/pages/SysCategoryTitlePage";
-import { SysCategoryContentPage } from "../modules/category/content/pages/SysCategoryContentPage";
+import { TagTitlePage } from "../modules/tag/title/pages/TagTitlePage";
+import { TagContentPage } from "../modules/tag/content/pages/TagContentPage";
+import { CategoryTitlePage } from "../modules/category/title/pages/CategoryTitlePage";
+import { CategoryContentPage } from "../modules/category/content/pages/CategoryContentPage";
 import { LayoutPage } from "../layout/pages/LayoutPage";
-import { SysLoginPage } from "../modules/auth/pages/SysLoginPage";
+import { LoginPage } from "../modules/auth/pages/LoginPage";
 import { SysOnlineUserPage } from "../modules/monitor/onlineuser/pages/SysOnlineUserPage";
 import { SysServerInfoPage } from "../modules/monitor/serverinfo/pages/SysServerInfoPage";
-import { RouterPermission } from "../modules/permission/module/components/view/RouterPermission";
-import { SysDictTitlePage } from "../modules/system/dict/title/pages/SysDictTitlePage";
-import { SysDictContentPage } from "../modules/system/dict/content/pages/SysDictContentPage";
+import { RouterPermission } from "../modules/permission/function/components/view/RouterPermission";
+import { DictTitlePage } from "../modules/system/dict/title/pages/DictTitlePage";
+import { DictContentPage } from "../modules/system/dict/content/pages/DictContentPage";
 import DataDashboard from "../modules/dashboard/DataDashboard";
 import WorkbenchDashboard from "../modules/dashboard/WorkbenchDashboard";
 import SalesWorkspace from "../modules/dashboard/SalesWorkspace";
-import { SysPostPage } from "../modules/system/post/pages/SysPostPage";
-import { SysDeptPage } from "../modules/system/dept/pages/SysDeptPage";
-import { SysUserPage } from "../modules/system/user/pages/SysUserPage";
-import { SysRolePage } from "../modules/permission/role/pages/SysRolePage";
+import { PostPage } from "../modules/system/post/pages/PostPage";
+import { DeptPage } from "../modules/system/dept/pages/DeptPage";
+import { UserPage } from "../modules/system/user/pages/UserPage";
+import { RolePage } from "../modules/permission/role/pages/RolePage";
 import { SaasTenantPage } from "../modules/saas/tenant/pages/SaasTenantPage";
 import { SaasPlanPage } from "../modules/saas/plan/pages/SaasPlanPage";
-import { SysModulePermissionPage } from "../modules/permission/module/pages/SysModulePermissionPage";
-import { SysFieldPermissionPage } from "../modules/permission/field/pages/SysFieldPermissionPage";
-import { SysLoginLogPage } from "../modules/log/login/pages/SysLoginLogPage";
-import { SysOperateLogPage } from "../modules/log/operate/pages/SysOperateLogPage";
+import { FunctionPermissionPage } from "../modules/permission/function/pages/FunctionPermissionPage";
+import { FieldPermissionPage } from "../modules/permission/field/pages/FieldPermissionPage";
+import { LoginLogPage } from "../modules/log/login/pages/LoginLogPage";
+import { OperateLogPage } from "../modules/log/operate/pages/OperateLogPage";
 import { SysDesignThemePage } from "../modules/theme/design/pages/SysDesignThemePage";
 import { SysSystemThemePage } from "../modules/theme/system/pages/SysSystemThemePage";
 import { Home } from "../modules/dashboard/Home";
 import { ProfilePage } from "../modules/profile/pages/ProfilePage";
-import { SysFilePage } from "../modules/file/pages/SysFilePage";
+import { FilePage } from "../modules/file/pages/FilePage";
 // import React from "react";
 
-// const SysUserPage = React.lazy(() =>
-//   import("../modules/system/user/pages/SysUserPage").then((module) => ({
-//     default: module.SysUserPage,
+// const UserPage = React.lazy(() =>
+//   import("../modules/system/user/pages/UserPage").then((module) => ({
+//     default: module.UserPage,
 //   })),
 // );
 
@@ -71,11 +71,11 @@ export const sysBaseRoutes = [
   //登录页面
   {
     path: "/login",
-    element: <SysLoginPage />,
+    element: <LoginPage />,
   },
   {
     path: "/:name/login",
-    element: <SysLoginPage />,
+    element: <LoginPage />,
   },
   //租户管理
   {
@@ -99,12 +99,12 @@ export const sysBaseRoutes = [
     children: [
       {
         path: "title",
-        element: <RouterPermission page={<SysTagTitlePage />} />,
+        element: <RouterPermission page={<TagTitlePage />} />,
       },
       {
         // 从标签标题页进入时携带标题编码，直接进入时可管理全部标签。
         path: "content/:titleCode?",
-        element: <RouterPermission page={<SysTagContentPage />} />,
+        element: <RouterPermission page={<TagContentPage />} />,
       },
     ],
   },
@@ -115,12 +115,12 @@ export const sysBaseRoutes = [
     children: [
       {
         path: "title",
-        element: <RouterPermission page={<SysCategoryTitlePage />} />,
+        element: <RouterPermission page={<CategoryTitlePage />} />,
       },
       {
         // 从标题进入时携带编码，直接进入原地址仍可管理全部分类。
         path: "content/:titleCode?",
-        element: <RouterPermission page={<SysCategoryContentPage />} />,
+        element: <RouterPermission page={<CategoryContentPage />} />,
       },
     ],
   },
@@ -131,27 +131,27 @@ export const sysBaseRoutes = [
     children: [
       {
         path: "user",
-        element: <RouterPermission page={<SysUserPage />} />,
+        element: <RouterPermission page={<UserPage />} />,
       },
       {
         path: "post",
-        element: <RouterPermission page={<SysPostPage />} />,
+        element: <RouterPermission page={<PostPage />} />,
       },
       {
         path: "dept",
-        element: <RouterPermission page={<SysDeptPage />} />,
+        element: <RouterPermission page={<DeptPage />} />,
       },
       {
         path: "role",
-        element: <RouterPermission page={<SysRolePage />} />,
+        element: <RouterPermission page={<RolePage />} />,
       },
       {
         path: "dict/title",
-        element: <RouterPermission page={<SysDictTitlePage />} />,
+        element: <RouterPermission page={<DictTitlePage />} />,
       },
       {
         path: "dict/content/:dictCode",
-        element: <RouterPermission page={<SysDictContentPage />} />,
+        element: <RouterPermission page={<DictContentPage />} />,
       },
     ],
   },
@@ -161,12 +161,12 @@ export const sysBaseRoutes = [
     element: <LayoutPage />,
     children: [
       {
-        path: "module",
-        element: <RouterPermission page={<SysModulePermissionPage />} />,
+        path: "function",
+        element: <RouterPermission page={<FunctionPermissionPage />} />,
       },
       {
         path: "field",
-        element: <RouterPermission page={<SysFieldPermissionPage />} />,
+        element: <RouterPermission page={<FieldPermissionPage />} />,
       },
     ],
   },
@@ -177,7 +177,7 @@ export const sysBaseRoutes = [
     children: [
       {
         path: "",
-        element: <RouterPermission page={<SysFilePage />} />,
+        element: <RouterPermission page={<FilePage />} />,
       },
     ],
   },
@@ -188,11 +188,11 @@ export const sysBaseRoutes = [
     children: [
       {
         path: "login",
-        element: <RouterPermission page={<SysLoginLogPage />} />,
+        element: <RouterPermission page={<LoginLogPage />} />,
       },
       {
         path: "operate",
-        element: <RouterPermission page={<SysOperateLogPage />} />,
+        element: <RouterPermission page={<OperateLogPage />} />,
       },
     ],
   },

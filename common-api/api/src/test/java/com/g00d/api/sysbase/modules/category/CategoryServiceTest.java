@@ -20,32 +20,32 @@ import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 import com.g00d.api.sysbase.common.exception.BusinessException;
 import com.g00d.api.sysbase.modules.auth.context.RequestContext;
-import com.g00d.api.sysbase.modules.category.content.model.dto.SysCategoryContentUpdateDTO;
-import com.g00d.api.sysbase.modules.category.content.model.entity.SysCategoryContentEntity;
-import com.g00d.api.sysbase.modules.category.content.enums.SysCategoryContentApiResultCode;
-import com.g00d.api.sysbase.modules.category.content.mapper.SysCategoryContentMapper;
-import com.g00d.api.sysbase.modules.category.content.model.dto.SysCategoryContentCreateDTO;
-import com.g00d.api.sysbase.modules.category.content.service.impl.SysCategoryContentServiceImpl;
-import com.g00d.api.sysbase.modules.category.title.enums.SysCategoryTitleApiResultCode;
-import com.g00d.api.sysbase.modules.category.title.mapper.SysCategoryTitleMapper;
-import com.g00d.api.sysbase.modules.category.title.model.entity.SysCategoryTitleEntity;
-import com.g00d.api.sysbase.modules.category.title.service.impl.SysCategoryTitleServiceImpl;
+import com.g00d.api.sysbase.modules.category.content.model.dto.CategoryContentUpdateDTO;
+import com.g00d.api.sysbase.modules.category.content.model.entity.CategoryContentEntity;
+import com.g00d.api.sysbase.modules.category.content.enums.CategoryContentApiResultCode;
+import com.g00d.api.sysbase.modules.category.content.mapper.CategoryContentMapper;
+import com.g00d.api.sysbase.modules.category.content.model.dto.CategoryContentCreateDTO;
+import com.g00d.api.sysbase.modules.category.content.service.impl.CategoryContentServiceImpl;
+import com.g00d.api.sysbase.modules.category.title.enums.CategoryTitleApiResultCode;
+import com.g00d.api.sysbase.modules.category.title.mapper.CategoryTitleMapper;
+import com.g00d.api.sysbase.modules.category.title.model.entity.CategoryTitleEntity;
+import com.g00d.api.sysbase.modules.category.title.service.impl.CategoryTitleServiceImpl;
 
 /** 隔离数据库，验证分类的写入边界。 */
 class CategoryServiceTest {
-    private final SysCategoryTitleMapper titles = mock(SysCategoryTitleMapper.class);
-    private final SysCategoryContentMapper contents = mock(SysCategoryContentMapper.class);
+    private final CategoryTitleMapper titles = mock(CategoryTitleMapper.class);
+    private final CategoryContentMapper contents = mock(CategoryContentMapper.class);
     private final ValidatorFactory factory = Validation.buildDefaultValidatorFactory();
-    private final SysCategoryTitleServiceImpl titleService = new SysCategoryTitleServiceImpl(factory.getValidator(), contents);
-    private final SysCategoryContentServiceImpl contentService = new SysCategoryContentServiceImpl(factory.getValidator(), titles);
+    private final CategoryTitleServiceImpl titleService = new CategoryTitleServiceImpl(factory.getValidator(), contents);
+    private final CategoryContentServiceImpl contentService = new CategoryContentServiceImpl(factory.getValidator(), titles);
 
     /** 模拟 MyBatis 启动时注册的标题字段映射，供列投影解析方法引用。 */
     @BeforeAll
     static void registerTitleMetadata() {
         // 单元测试不启动 Spring，手动注册实体元数据，无需连接数据库。
         var assistant = new MapperBuilderAssistant(new MybatisConfiguration(), "category-test");
-        assistant.setCurrentNamespace(SysCategoryTitleMapper.class.getName());
-        TableInfoHelper.initTableInfo(assistant, SysCategoryTitleEntity.class);
+        assistant.setCurrentNamespace(CategoryTitleMapper.class.getName());
+        TableInfoHelper.initTableInfo(assistant, CategoryTitleEntity.class);
     }
 
     /** 构造当前租户的请求并注入模拟数据访问层。 */
@@ -68,9 +68,9 @@ class CategoryServiceTest {
     }
 
     /** 创建仅包含关联编码的标题投影。 */
-    private SysCategoryTitleEntity title(String code) {
+    private CategoryTitleEntity title(String code) {
         // 模拟删除前只读取标题编码的查询。
-        var entity = new SysCategoryTitleEntity();
+        var entity = new CategoryTitleEntity();
         entity.setCode(code);
         return entity;
     }
@@ -83,7 +83,7 @@ class CategoryServiceTest {
         when(contents.exists(any())).thenReturn(true);
         // 拒绝删除且不执行任何删除语句。
         var error = assertThrows(BusinessException.class, () -> titleService.deleteBatch(List.of(2L, 3L)));
-        assertEquals(SysCategoryTitleApiResultCode.InUse.getCode(), error.getCode());
+        assertEquals(CategoryTitleApiResultCode.InUse.getCode(), error.getCode());
         verify(titles, never()).deleteByIds(any());
     }
 
@@ -102,13 +102,13 @@ class CategoryServiceTest {
     @Test
     void rejectForeignTitle() {
         // 模拟跨租户可读标题。
-        var title = new SysCategoryTitleEntity();
+        var title = new CategoryTitleEntity();
         title.setTenantId(2L);
         when(titles.selectOne(any())).thenReturn(title);
         // 在内容查重和插入前拒绝关联。
-        var dto = new SysCategoryContentCreateDTO("device", 0L, "相机", "camera", "mdi:camera", 0, 1, null);
+        var dto = new CategoryContentCreateDTO("device", 0L, "相机", "camera", "mdi:camera", 0, 1, null);
         var error = assertThrows(BusinessException.class, () -> contentService.create(dto));
-        assertEquals(SysCategoryContentApiResultCode.TitleNotFound.getCode(), error.getCode());
+        assertEquals(CategoryContentApiResultCode.TitleNotFound.getCode(), error.getCode());
         verifyNoInteractions(contents);
     }
 
@@ -121,10 +121,10 @@ class CategoryServiceTest {
         when(titles.selectOne(any())).thenReturn(current);
         when(contents.exists(any())).thenReturn(true);
         // 确认使用标题编码查找归属，并继续执行内容校验。
-        var dto = new SysCategoryContentCreateDTO(" device ", 0L, "相机", "camera", "mdi:camera", 0, 1, null);
+        var dto = new CategoryContentCreateDTO(" device ", 0L, "相机", "camera", "mdi:camera", 0, 1, null);
         var error = assertThrows(BusinessException.class, () -> contentService.create(dto));
         assertEquals("device", dto.getTitleCode());
-        assertEquals(SysCategoryContentApiResultCode.NameAlreadyExists.getCode(), error.getCode());
+        assertEquals(CategoryContentApiResultCode.NameAlreadyExists.getCode(), error.getCode());
         verify(titles).selectOne(any());
     }
 
@@ -135,12 +135,12 @@ class CategoryServiceTest {
         var title = title("device");
         title.setTenantId(1L);
         when(titles.selectOne(any())).thenReturn(title);
-        var node = new SysCategoryContentEntity();
+        var node = new CategoryContentEntity();
         node.setTitleCode("device");
         node.setParentId(10L);
         when(contents.selectOne(any())).thenReturn(node);
         // 校验在写库前拒绝成环。
-        var dto = new SysCategoryContentUpdateDTO(10L);
+        var dto = new CategoryContentUpdateDTO(10L);
         dto.setParentId(11L);
         dto.setTitleCode("device");
         dto.setName("相机");
@@ -148,18 +148,18 @@ class CategoryServiceTest {
         dto.setSort(0);
         dto.setStatus(1);
         var error = assertThrows(BusinessException.class, () -> contentService.update(dto));
-        assertEquals(SysCategoryContentApiResultCode.CircularParent.getCode(), error.getCode());
+        assertEquals(CategoryContentApiResultCode.CircularParent.getCode(), error.getCode());
     }
 
     /** 存在子节点时不能删除上级。 */
     @Test
     void rejectParentDeletion() {
         // 模拟已锁定目标且仍能查到子节点。
-        when(contents.selectList(any())).thenReturn(List.of(new SysCategoryContentEntity()));
-        when(contents.selectOne(any())).thenReturn(new SysCategoryContentEntity());
+        when(contents.selectList(any())).thenReturn(List.of(new CategoryContentEntity()));
+        when(contents.selectOne(any())).thenReturn(new CategoryContentEntity());
         // 确认删除不会级联清理子节点。
         var error = assertThrows(BusinessException.class, () -> contentService.delete(10L));
-        assertEquals(SysCategoryContentApiResultCode.HasChildren.getCode(), error.getCode());
+        assertEquals(CategoryContentApiResultCode.HasChildren.getCode(), error.getCode());
         verify(contents, never()).deleteByIds(any());
     }
 
@@ -167,10 +167,10 @@ class CategoryServiceTest {
     @Test
     void rejectBlankName() {
         // 模拟绕过前端必填检查的提交。
-        var dto = new SysCategoryContentCreateDTO("device", 0L, "  ", "camera", "mdi:camera", 0, 1, null);
+        var dto = new CategoryContentCreateDTO("device", 0L, "  ", "camera", "mdi:camera", 0, 1, null);
         // 参数错误时不访问数据库。
         var error = assertThrows(BusinessException.class, () -> contentService.create(dto));
-        assertEquals(SysCategoryContentApiResultCode.InvalidInput.getCode(), error.getCode());
+        assertEquals(CategoryContentApiResultCode.InvalidInput.getCode(), error.getCode());
         verifyNoInteractions(titles, contents);
     }
 }

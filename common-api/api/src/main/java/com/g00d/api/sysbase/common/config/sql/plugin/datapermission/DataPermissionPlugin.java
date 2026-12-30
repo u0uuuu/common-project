@@ -4,7 +4,7 @@ import com.baomidou.mybatisplus.extension.plugins.handler.MultiDataPermissionHan
 import net.sf.jsqlparser.expression.Expression;
 import net.sf.jsqlparser.expression.LongValue;
 import net.sf.jsqlparser.schema.Table;
-import java.util.Locale;
+// import java.util.Locale;
 import org.springframework.stereotype.Component;
 import net.sf.jsqlparser.expression.operators.relational.EqualsTo;
 
@@ -16,11 +16,11 @@ public class DataPermissionPlugin implements MultiDataPermissionHandler {
 
   @Override
   public Expression getSqlSegment(Table table, Expression where, String mappedStatementId) {
-    String tableName = table.getName().toLowerCase(Locale.ROOT);
-    System.out.println("数据范围插件——当前表名：" + tableName);
-    System.out.println("数据范围插件——当前表名：" + table.getName());
-    System.out.println("数据范围插件——当前WHERE条件：" + where);
-    System.out.println("数据范围插件——当前Mapper方法：" + mappedStatementId);
+    // String tableName = table.getName().toLowerCase(Locale.ROOT);
+    // System.out.println("数据范围插件——当前表名：" + tableName);
+    // System.out.println("数据范围插件——当前表名：" + table.getName());
+    // System.out.println("数据范围插件——当前WHERE条件：" + where);
+    // System.out.println("数据范围插件——当前Mapper方法：" + mappedStatementId);
 
     // 不同的表使用不同的数据权限SQL拼接功能
 

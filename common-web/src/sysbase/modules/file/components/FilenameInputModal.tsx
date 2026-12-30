@@ -1,6 +1,6 @@
 import { Form, Input, Modal, type InputRef } from "antd";
 import { useEffect, useRef } from "react";
-import type { SysFileVO } from "../types/SysFileVO";
+import type { FileVO } from "../types/FileVO";
 
 export type FilenameInputOperateType =
   "createFile" | "createFolder" | "renameFile" | "renameFolder";
@@ -8,12 +8,12 @@ export type FilenameInputOperateType =
 export interface FilenameInputModalProps {
   open?: boolean;
   operateType?: FilenameInputOperateType;
-  record?: SysFileVO;
+  record?: FileVO;
   onCancel?: () => void;
   onOk?: (
     operateType: FilenameInputOperateType,
     newFilename: string,
-    record?: SysFileVO,
+    record?: FileVO,
   ) => void;
 }
 

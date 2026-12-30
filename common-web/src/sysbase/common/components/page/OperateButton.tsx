@@ -1,12 +1,12 @@
 import { Button, Space } from "antd";
-import { ViewEditPermission } from "../../../modules/permission/module/components/view/ViewEditPermission";
+import { ViewEditPermission } from "../../../modules/permission/function/components/view/ViewEditPermission";
 import {
   DeleteOutlined,
   FormOutlined,
   InfoCircleOutlined,
   PlusOutlined,
 } from "@ant-design/icons";
-import { ViewDeletePermission } from "../../../modules/permission/module/components/view/ViewDeletePermission";
+import { ViewDeletePermission } from "../../../modules/permission/function/components/view/ViewDeletePermission";
 import { PopconfirmModal } from "../PopconfirmModal";
 import { useSystemThemeStore } from "../../../modules/config/stores/useSystemThemeStore";
 

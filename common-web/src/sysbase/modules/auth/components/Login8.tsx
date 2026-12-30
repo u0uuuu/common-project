@@ -4,7 +4,7 @@ import {
   UserOutlined,
 } from "@ant-design/icons";
 import { Button, Checkbox, Form, Input, Typography } from "antd";
-import type { SysLoginPageProps } from "../pages/SysLoginPage";
+import type { LoginPageProps } from "../pages/LoginPage";
 
 const { Title, Text } = Typography;
 
@@ -13,7 +13,7 @@ export default function Login8({
   title = "",
   name = "",
   onLogin,
-}: SysLoginPageProps) {
+}: LoginPageProps) {
   const handleSubmit = (values: {
     username: string;
     password: string;

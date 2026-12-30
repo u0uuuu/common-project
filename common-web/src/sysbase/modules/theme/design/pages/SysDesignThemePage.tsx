@@ -8,7 +8,7 @@ import { useModulePage } from "@/sysbase/common/hooks/useModulePage";
 import { OperateButton } from "@/sysbase/common/components/page/OperateButton";
 import { SysDesignThemeForm } from "../components/SysDesignThemeForm";
 import { useSysDesignThemeStore } from "../stores/SysDesignThemeStore";
-import { hasOperateViewPermission } from "@/sysbase/modules/permission/module/stores/useViewPermissionStore";
+import { hasOperateViewPermission } from "@/sysbase/modules/permission/function/stores/useViewPermissionStore";
 
 export function SysDesignThemePage() {
   //模板数据

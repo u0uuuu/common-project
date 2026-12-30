@@ -1,4 +1,4 @@
-import { RouterPermission } from "@/sysbase/modules/permission/module/components/view/RouterPermission";
+import { RouterPermission } from "@/sysbase/modules/permission/function/components/view/RouterPermission";
 import Map1 from "../components/Map1";
 import { LayoutPage } from "@/sysbase/layout/pages/LayoutPage";
 import { AiAppChatPage } from "@/sysextend/ai/modules/chat/pages/AiAppChatPage";

@@ -7,7 +7,7 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
 import com.g00d.api.sysbase.common.model.vo.BaseVO;
 import com.g00d.api.sysbase.modules.permission.field.annotation.FieldInfo;
-import com.g00d.api.sysbase.modules.permission.field.annotation.SysFieldPermission;
+import com.g00d.api.sysbase.modules.permission.field.annotation.FieldPermission;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -22,7 +22,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 @EqualsAndHashCode(callSuper = false)
-@SysFieldPermission(value = "SaasTenant", desc = "Saas租户管理")
+@FieldPermission(value = "SaasTenant", desc = "Saas租户管理")
 public class SaasTenantVO extends BaseVO {
 
     // ======================================================

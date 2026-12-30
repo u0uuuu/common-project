@@ -7,7 +7,7 @@ import {
 } from "@ant-design/icons";
 import { Button, Checkbox, Form, Input } from "antd";
 import "./Login2.css";
-import type { SysLoginPageProps } from "../pages/SysLoginPage";
+import type { LoginPageProps } from "../pages/LoginPage";
 
 interface LoginForm {
   username: string;
@@ -20,7 +20,7 @@ export default function Login2({
   title = "",
   name = "",
   onLogin,
-}: SysLoginPageProps) {
+}: LoginPageProps) {
   const [form] = Form.useForm<LoginForm>();
 
   return (

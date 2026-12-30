@@ -8,7 +8,7 @@ import { useModulePage } from "@/sysbase/common/hooks/useModulePage";
 import { OperateButton } from "@/sysbase/common/components/page/OperateButton";
 import { SaasTenantForm } from "../components/SaasTenantForm";
 import { AvatarViewer } from "@/sysbase/common/components/AvatarViewer";
-import { hasOperateViewPermission } from "@/sysbase/modules/permission/module/stores/useViewPermissionStore";
+import { hasOperateViewPermission } from "@/sysbase/modules/permission/function/stores/useViewPermissionStore";
 
 export function SaasTenantPage() {
   //模板数据

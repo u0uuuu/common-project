@@ -12,7 +12,7 @@ import type { ApiResult } from "@/sysbase/common/types/ApiResult";
 import { getRequestPath } from "@/sysbase/modules/config/stores/useServerConfigStore";
 import type { MenuProps } from "antd";
 import { CommonApi } from "@/sysbase/common/api/CommonApi";
-import { useSysAuthStore } from "@/sysbase/modules/auth/stores/SysAuthStore";
+import { useAuthStore } from "@/sysbase/modules/auth/stores/AuthStore";
 
 export function useAiAppChat() {
   // Layout折叠标识
@@ -47,7 +47,7 @@ export function useAiAppChat() {
                 ...options,
                 headers: {
                   ...options.headers,
-                  satoken: useSysAuthStore.getState().accessToken || "",
+                  satoken: useAuthStore.getState().accessToken || "",
                 },
               },
             ];

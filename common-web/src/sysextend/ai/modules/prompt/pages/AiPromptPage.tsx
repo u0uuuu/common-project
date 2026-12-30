@@ -4,9 +4,9 @@ import { ModulePage } from "@/sysbase/common/components/page/ModulePage";
 import { useModulePage } from "@/sysbase/common/hooks/useModulePage";
 import { OperateButton } from "@/sysbase/common/components/page/OperateButton";
 import { AiPromptForm } from "../components/AiPromptForm";
-import { SysDictTitleTag } from "@/sysbase/modules/system/dict/title/components/SysDictTitleTag";
-import { SysDictTitleEnum } from "@/sysbase/modules/system/dict/title/types/SysDictTitleEnum";
-import { hasOperateViewPermission } from "@/sysbase/modules/permission/module/stores/useViewPermissionStore";
+import { DictTitleTag } from "@/sysbase/modules/system/dict/title/components/DictTitleTag";
+import { DictTitleEnum } from "@/sysbase/modules/system/dict/title/types/DictTitleEnum";
+import { hasOperateViewPermission } from "@/sysbase/modules/permission/function/stores/useViewPermissionStore";
 
 export function AiPromptPage() {
   //模板数据
@@ -187,7 +187,7 @@ export function AiPromptPage() {
       width: 200,
       render: (data: string) => {
         return (
-          <SysDictTitleTag dictCode={SysDictTitleEnum.AiPromptCategory} dictId={data} />
+          <DictTitleTag dictCode={DictTitleEnum.AiPromptCategory} dictId={data} />
         );
       },
       align: "center",

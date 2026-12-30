@@ -11,7 +11,7 @@ import org.springframework.context.annotation.Configuration;
 public class JacksonConfig {
 
   @Bean
-  public Jackson2ObjectMapperBuilderCustomizer customizer(SysFieldPermissionSerializerModifier modifier) {
+  public Jackson2ObjectMapperBuilderCustomizer customizer(FieldPermissionSerializerModifier modifier) {
     return builder -> {
       builder.postConfigurer(
           objectMapper -> {

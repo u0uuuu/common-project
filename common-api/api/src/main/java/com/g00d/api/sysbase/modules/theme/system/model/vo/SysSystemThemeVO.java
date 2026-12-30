@@ -2,7 +2,7 @@ package com.g00d.api.sysbase.modules.theme.system.model.vo;
 
 import com.g00d.api.sysbase.common.model.vo.BaseVO;
 import com.g00d.api.sysbase.modules.permission.field.annotation.FieldInfo;
-import com.g00d.api.sysbase.modules.permission.field.annotation.SysFieldPermission;
+import com.g00d.api.sysbase.modules.permission.field.annotation.FieldPermission;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -17,7 +17,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 @EqualsAndHashCode(callSuper = false)
-@SysFieldPermission(value = "SysSystemTheme", desc = "系统主题")
+@FieldPermission(value = "SysSystemTheme", desc = "系统主题")
 public class SysSystemThemeVO extends BaseVO {
   /**
    * 名称

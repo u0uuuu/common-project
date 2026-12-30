@@ -1,6 +1,6 @@
 import { Menu } from "antd";
 import { useNavigate } from "react-router-dom";
-import { useSysNavStore } from "@/sysbase/modules/permission/module/stores/SysNavStore";
+import { useSysNavStore } from "@/sysbase/modules/permission/function/stores/SysNavStore";
 import { useSystemThemeStore } from "@/sysbase/modules/config/stores/useSystemThemeStore";
 
 export function MixSideMenu() {

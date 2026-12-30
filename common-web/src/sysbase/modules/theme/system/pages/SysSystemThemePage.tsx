@@ -11,7 +11,7 @@ import {
   useSystemThemeStore,
   type SystemThemeStoreProps,
 } from "@/sysbase/modules/config/stores/useSystemThemeStore";
-import { hasOperateViewPermission } from "@/sysbase/modules/permission/module/stores/useViewPermissionStore";
+import { hasOperateViewPermission } from "@/sysbase/modules/permission/function/stores/useViewPermissionStore";
 
 export function SysSystemThemePage() {
   //模板数据

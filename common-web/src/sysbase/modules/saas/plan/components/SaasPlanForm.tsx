@@ -1,7 +1,7 @@
-import { SysFieldPermissionFormItem } from "@/sysbase/modules/permission/field/components/SysFieldPermissionFormItem";
+import { FieldPermissionFormItem } from "@/sysbase/modules/permission/field/components/FieldPermissionFormItem";
 import { saasPlanOption as moduleOption } from "../options/SaasPlanOption";
-import { SysDictTitleSelect } from "@/sysbase/modules/system/dict/title/components/SysDictTitleSelect";
-import { SysDictTitleEnum } from "@/sysbase/modules/system/dict/title/types/SysDictTitleEnum";
+import { DictTitleSelect } from "@/sysbase/modules/system/dict/title/components/DictTitleSelect";
+import { DictTitleEnum } from "@/sysbase/modules/system/dict/title/types/DictTitleEnum";
 import {
   Col,
   Form,
@@ -11,7 +11,7 @@ import {
   Tabs,
   type FormInstance,
 } from "antd";
-import { SysModulePermissionTree } from "@/sysbase/modules/permission/module/components/SysModulePermissionTree";
+import { FunctionPermissionTree } from "@/sysbase/modules/permission/function/components/FunctionPermissionTree";
 
 interface SaasPlanFormProps {
   formInstance: FormInstance;
@@ -47,7 +47,7 @@ export function SaasPlanForm(props: SaasPlanFormProps) {
                 <>
                   <Row gutter={16}>
                     <Col span={24}>
-                      <SysFieldPermissionFormItem
+                      <FieldPermissionFormItem
                         module={moduleOption.module}
                         name="name"
                         label="Saas套餐名称"
@@ -58,11 +58,11 @@ export function SaasPlanForm(props: SaasPlanFormProps) {
                           showCount
                           maxLength={20}
                         />
-                      </SysFieldPermissionFormItem>
+                      </FieldPermissionFormItem>
                     </Col>
 
                     <Col span={24}>
-                      <SysFieldPermissionFormItem
+                      <FieldPermissionFormItem
                         module={moduleOption.module}
                         name="code"
                         label="Saas套餐编码"
@@ -73,26 +73,26 @@ export function SaasPlanForm(props: SaasPlanFormProps) {
                           showCount
                           maxLength={20}
                         />
-                      </SysFieldPermissionFormItem>
+                      </FieldPermissionFormItem>
                     </Col>
 
                     <Col span={24}>
-                      <SysFieldPermissionFormItem
+                      <FieldPermissionFormItem
                         module={moduleOption.module}
                         name="type"
                         label="Saas套餐类型"
                         rules={[{ required: true, message: "请选择Saas套餐类型" }]}
                       >
-                        <SysDictTitleSelect
-                          dictCode={SysDictTitleEnum.TenantPlanType}
+                        <DictTitleSelect
+                          dictCode={DictTitleEnum.TenantPlanType}
                           placeholder="请选择Saas套餐类型"
                           allowClear
                         />
-                      </SysFieldPermissionFormItem>
+                      </FieldPermissionFormItem>
                     </Col>
 
                     <Col span={24}>
-                      <SysFieldPermissionFormItem
+                      <FieldPermissionFormItem
                         module={moduleOption.module}
                         name="userLimit"
                         label="用户数限制"
@@ -104,11 +104,11 @@ export function SaasPlanForm(props: SaasPlanFormProps) {
                           style={{ width: "100%" }}
                           placeholder="请输入用户数限制"
                         />
-                      </SysFieldPermissionFormItem>
+                      </FieldPermissionFormItem>
                     </Col>
 
                     <Col span={24}>
-                      <SysFieldPermissionFormItem
+                      <FieldPermissionFormItem
                         module={moduleOption.module}
                         name="deptLimit"
                         label="部门数限制"
@@ -120,11 +120,11 @@ export function SaasPlanForm(props: SaasPlanFormProps) {
                           style={{ width: "100%" }}
                           placeholder="请输入部门数限制"
                         />
-                      </SysFieldPermissionFormItem>
+                      </FieldPermissionFormItem>
                     </Col>
 
                     <Col span={24}>
-                      <SysFieldPermissionFormItem
+                      <FieldPermissionFormItem
                         module={moduleOption.module}
                         name="postLimit"
                         label="岗位数限制"
@@ -136,11 +136,11 @@ export function SaasPlanForm(props: SaasPlanFormProps) {
                           style={{ width: "100%" }}
                           placeholder="请输入岗位数限制"
                         />
-                      </SysFieldPermissionFormItem>
+                      </FieldPermissionFormItem>
                     </Col>
 
                     <Col span={24}>
-                      <SysFieldPermissionFormItem
+                      <FieldPermissionFormItem
                         module={moduleOption.module}
                         name="roleLimit"
                         label="角色数限制"
@@ -152,11 +152,11 @@ export function SaasPlanForm(props: SaasPlanFormProps) {
                           style={{ width: "100%" }}
                           placeholder="请输入角色数限制"
                         />
-                      </SysFieldPermissionFormItem>
+                      </FieldPermissionFormItem>
                     </Col>
 
                     <Col span={24}>
-                      <SysFieldPermissionFormItem
+                      <FieldPermissionFormItem
                         module={moduleOption.module}
                         name="price"
                         label="Saas套餐价格"
@@ -167,27 +167,27 @@ export function SaasPlanForm(props: SaasPlanFormProps) {
                           placeholder="请输入Saas套餐价格"
                           min={0}
                         />
-                      </SysFieldPermissionFormItem>
+                      </FieldPermissionFormItem>
                     </Col>
 
                     <Col span={24}>
-                      <SysFieldPermissionFormItem
+                      <FieldPermissionFormItem
                         module={moduleOption.module}
                         name="status"
                         label="状态"
                         rules={[{ required: true, message: "请选择状态" }]}
                       >
-                        <SysDictTitleSelect
-                          dictCode={SysDictTitleEnum.Status}
+                        <DictTitleSelect
+                          dictCode={DictTitleEnum.Status}
                           valueType="number"
                           placeholder="请选择状态"
                           allowClear
                         />
-                      </SysFieldPermissionFormItem>
+                      </FieldPermissionFormItem>
                     </Col>
 
                     <Col span={24}>
-                      <SysFieldPermissionFormItem
+                      <FieldPermissionFormItem
                         module={moduleOption.module}
                         name="remark"
                         label="备注"
@@ -199,7 +199,7 @@ export function SaasPlanForm(props: SaasPlanFormProps) {
                           showCount
                           maxLength={50}
                         />
-                      </SysFieldPermissionFormItem>
+                      </FieldPermissionFormItem>
                     </Col>
                   </Row>
                 </>
@@ -212,19 +212,19 @@ export function SaasPlanForm(props: SaasPlanFormProps) {
                 <>
                   <Row gutter={16}>
                     <Col span={24}>
-                      <SysFieldPermissionFormItem
+                      <FieldPermissionFormItem
                         module={moduleOption.module}
                         name="permissions"
-                        // label="模块权限"
-                        rules={[{ required: false, message: "请选择模块权限" }]}
+                        // label="功能权限"
+                        rules={[{ required: false, message: "请选择功能权限" }]}
                       >
-                        <SysModulePermissionTree
+                        <FunctionPermissionTree
                           showRootNode={false}
                           checkable
                           selectable={false}
                           style={{ userSelect: "none" }}
                         />
-                      </SysFieldPermissionFormItem>
+                      </FieldPermissionFormItem>
                     </Col>
                   </Row>
                 </>
