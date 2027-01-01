@@ -19,7 +19,7 @@ public class TenantPlugin implements TenantLineHandler {
   @Override
   public Expression getTenantId() {
     Long tenantId = RequestContext.get().getTenantId();
-    System.out.println("当前租户ID: " + tenantId);
+    // System.out.println("当前租户ID: " + tenantId);
     if (tenantId == null || tenantId < 0) {
       throw new IllegalStateException("当前租户 ID 未设置或无效");
     }

@@ -1,3 +1,6 @@
+import { StorageProviderPage } from "../modules/storage/provider/pages/StorageProviderPage";
+import { StoragePolicyPage } from "../modules/storage/policy/pages/StoragePolicyPage";
+import { ConfigPage } from "../modules/config/pages/ConfigPage";
 import { TagTitlePage } from "../modules/tag/title/pages/TagTitlePage";
 import { TagContentPage } from "../modules/tag/content/pages/TagContentPage";
 import { CategoryTitlePage } from "../modules/category/title/pages/CategoryTitlePage";
@@ -89,6 +92,26 @@ export const sysBaseRoutes = [
       {
         path: "plan",
         element: <RouterPermission page={<SaasPlanPage />} />,
+      },
+    ],
+  },
+  //存储管理
+  {
+    path: "/storage",
+    element: <LayoutPage />,
+    children: [
+      { path: "provider", element: <RouterPermission page={<StorageProviderPage />} /> },
+      { path: "policy", element: <RouterPermission page={<StoragePolicyPage />} /> },
+    ],
+  },
+  //配置管理
+  {
+    path: "/config",
+    element: <LayoutPage />,
+    children: [
+      {
+        index: true,
+        element: <RouterPermission page={<ConfigPage />} />,
       },
     ],
   },

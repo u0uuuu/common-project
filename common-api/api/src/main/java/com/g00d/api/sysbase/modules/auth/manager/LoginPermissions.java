@@ -198,6 +198,25 @@ public class LoginPermissions {
         // 初始化测试权限表，空集合表示未指定来源角色。
         Map<String, Set<Long>> apiPermissions = new HashMap<>();
 
+        // 注册存储位置的操作权限。
+        apiPermissions.put("api:StorageProvider:query", new HashSet<>());
+        apiPermissions.put("api:StorageProvider:create", new HashSet<>());
+        apiPermissions.put("api:StorageProvider:update", new HashSet<>());
+        apiPermissions.put("api:StorageProvider:delete", new HashSet<>());
+        apiPermissions.put("api:StorageProvider:updateStatus", new HashSet<>());
+
+        // 注册存储策略的操作权限。
+        apiPermissions.put("api:StoragePolicy:query", new HashSet<>());
+        apiPermissions.put("api:StoragePolicy:create", new HashSet<>());
+        apiPermissions.put("api:StoragePolicy:update", new HashSet<>());
+        apiPermissions.put("api:StoragePolicy:delete", new HashSet<>());
+
+        apiPermissions.put("api:Config:query", new HashSet<>());
+        apiPermissions.put("api:Config:create", new HashSet<>());
+        apiPermissions.put("api:Config:update", new HashSet<>());
+        apiPermissions.put("api:Config:updateStatus", new HashSet<>());
+        apiPermissions.put("api:Config:delete", new HashSet<>());
+
         // 标签标题的查询、新增、编辑、状态切换和删除权限。
         apiPermissions.put("api:TagTitle:query", new HashSet<>());
         apiPermissions.put("api:TagTitle:create", new HashSet<>());

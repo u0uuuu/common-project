@@ -1,4 +1,4 @@
-import type { EditModalType } from "@/sysbase/common/components/page/TemplatePage";
+import type { DrawerModalType } from "@/sysbase/common/components/DrawerModal";
 import { create } from "zustand";
 
 export interface SystemThemeStoreProps {
@@ -32,7 +32,7 @@ export interface SystemThemeStoreProps {
   footerHeight?: number;
   watermark: string;
   deleteConfirmType: "pop" | "modal";
-  editModalType: EditModalType;
+  editModalType: DrawerModalType;
 }
 
 export const useSystemThemeStore = create<SystemThemeStoreProps>(() => ({

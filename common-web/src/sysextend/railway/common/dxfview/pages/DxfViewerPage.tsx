@@ -1,11 +1,12 @@
 import { useEffect, useRef } from "react";
-import dxfData from "./cad.dxf?raw";
+// import dxfData from "./cad.dxf?raw";
 import { DxfDrawer } from "../types/DxfDrawer";
 
 /** 创建 DXF 查看页面，提供铺满窗口的画布容器。 */
 export function DxfViewerPage() {
   const cadViewerRef = useRef<DxfDrawer>(null);
   const cadViewerContainerRef = useRef<HTMLDivElement>(null);
+  const dxfData = "";
 
   useEffect(
     /** 页面挂载后创建绘图实例并加载示例 DXF。 */
